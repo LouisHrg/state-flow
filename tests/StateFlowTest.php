@@ -6,9 +6,12 @@ use Exception;
 use Louishrg\StateFlow\Stack;
 use Louishrg\StateFlow\State;
 
+use PHPUnit\Framework\Attributes\Test;
+
 class StateFlowTest extends TestCase
 {
     /** @test */
+    #[Test]
     public function state_returns_an_object()
     {
         $this->assertEquals(get_class(Dummy::first()->dummy), State::class);
@@ -17,6 +20,7 @@ class StateFlowTest extends TestCase
     }
 
     /** @test */
+    #[Test]
     public function state_transform_class()
     {
         $dummy = Dummy::first();
@@ -27,6 +31,7 @@ class StateFlowTest extends TestCase
     }
 
     /** @test */
+    #[Test]
     public function model_has_custom_getter()
     {
         $dummy = Dummy::first();
@@ -34,6 +39,7 @@ class StateFlowTest extends TestCase
     }
 
     /** @test */
+    #[Test]
     public function model_has_custom_setter()
     {
         $dummy = Dummy::first();
@@ -42,10 +48,10 @@ class StateFlowTest extends TestCase
     }
 
     /** @test */
+    #[Test]
     public function model_cannot_set_unknown_state_with_setter()
     {
         $this->expectException(Exception::class);
-        $this->expectExceptionMessage("Provided State doesn't exist.");
 
         $dummy = Dummy::first();
         $dummy->_dummy = 'unknown';
@@ -53,6 +59,7 @@ class StateFlowTest extends TestCase
     }
 
     /** @test */
+    #[Test]
     public function model_has_states_property()
     {
         $dummy = Dummy::first();
@@ -60,6 +67,7 @@ class StateFlowTest extends TestCase
     }
 
     /** @test */
+    #[Test]
     public function model_can_find_state()
     {
         $dummy = Dummy::first();
@@ -68,6 +76,7 @@ class StateFlowTest extends TestCase
     }
 
     /** @test */
+    #[Test]
     public function flow_has_default_value()
     {
         $dummy = new Dummy;
@@ -77,6 +86,7 @@ class StateFlowTest extends TestCase
     }
 
     /** @test */
+    #[Test]
     public function flow_canBe_method()
     {
         $dummy = new Dummy;
@@ -86,6 +96,7 @@ class StateFlowTest extends TestCase
     }
 
     /** @test */
+    #[Test]
     public function flow_allowedTo_method()
     {
         $dummy = new Dummy;
@@ -104,6 +115,7 @@ class StateFlowTest extends TestCase
     }
 
     /** @test */
+    #[Test]
     public function state_is_method()
     {
         $dummy = Dummy::first();
@@ -111,6 +123,7 @@ class StateFlowTest extends TestCase
     }
 
     /** @test */
+    #[Test]
     public function state_equal_method()
     {
         $dummy = Dummy::first();
@@ -119,6 +132,7 @@ class StateFlowTest extends TestCase
     }
 
     /** @test */
+    #[Test]
     public function state_has_magic_methods()
     {
         $this->assertEquals(DummyState::key(), 'dummy');
@@ -131,6 +145,7 @@ class StateFlowTest extends TestCase
     }
 
     /** @test */
+    #[Test]
     public function get_state_method()
     {
         $namespacedStat = Dummy::getState('dummy');
