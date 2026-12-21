@@ -2,6 +2,11 @@
 
 All notable changes to `state-flow` will be documented in this file
 
+## 1.6 - 2026-12-21
+
+- Support Laravel 13
+- Allow PHPUnit 10 to 12, Testbench 11 and php-cs-fixer 3 so the test suite runs on current PHP and Laravel
+
 ## 1.3.1 - 2021-04-12
 
 - Bump php requirements
